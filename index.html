@@ -1,66 +1,238 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مستكشف الجدول الدوري المبسّط</title>
-<link rel="stylesheet" href="style.css">
+<meta name="claude:search" content="موقع تعليمي تفاعلي بالعربية عن الجدول الدوري المبسط للسنة الأولى ثانوي في الجزائر. يعرض 18 عنصرًا من الهيدروجين إلى الأرجون مع بطاقات معلومات ورسم لطبقات الذرة (K, L, M) وبحث واختبار قصير. يشبه جدولًا دوريًا تفاعليًا مدرسيًا.">
+<style>
+:root{--bg:#f4f7fa;--card:#fff;--ink:#14212b;--mut:#51606b;--acc:#0b6fa4;--bd:#c9d5de;--cs:55%;--cl:88%;--sel:#d9480f;--ok:#1b7f3b;--bad:#b42318;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171d;--card:#18232c;--ink:#e8eef2;--mut:#9fb0bb;--acc:#5db7e8;--bd:#34444f;--cs:30%;--cl:24%;--sel:#ffa94d;--ok:#5fd07f;--bad:#ff8a80}}
+:root[data-theme="dark"]{--bg:#10171d;--card:#18232c;--ink:#e8eef2;--mut:#9fb0bb;--acc:#5db7e8;--bd:#34444f;--cs:30%;--cl:24%;--sel:#ffa94d;--ok:#5fd07f;--bad:#ff8a80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.7;font-size:17px}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:1.9rem;margin:.3rem 0}h2{font-size:1.3rem;margin:0 0 .5rem}
+.sub{color:var(--mut);margin:.2rem 0}.hint{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:.5rem .8rem;display:inline-block}
+section{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin:24px 0}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+input[type=search]{flex:1;min-width:180px;font:inherit;padding:.6rem .8rem;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.btn{min-height:44px;padding:.4rem 1rem;border-radius:10px;border:1px solid #0b6fa4;background:#0b6fa4;color:#fff}
+.btn.alt{background:transparent;color:var(--acc);border-color:var(--acc)}
+.scroll{overflow-x:auto;padding-bottom:6px}
+#grid{direction:ltr;display:grid;grid-template-columns:20px repeat(8,minmax(0,1fr));gap:clamp(3px,1vw,8px)}
+.lab{display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--mut);font-size:.95rem}
+.cell{min-height:clamp(58px,13vw,104px);gap:1px;min-width:0;border-radius:8px;border:2px solid transparent;background:hsl(var(--h) var(--cs) var(--cl));color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 1px;line-height:1.25;text-align:center;overflow:hidden}
+.cell .z{font-size:clamp(.6rem,2.2vw,.85rem);color:var(--mut)}.cell .s{font-size:clamp(1rem,4.2vw,1.8rem);font-weight:700;direction:ltr}.cell .n{font-size:clamp(.5rem,1.8vw,.82rem);max-width:100%;overflow-wrap:anywhere}
+@media(max-width:560px){.cell .n{display:none}main{padding:10px}section{padding:12px}}
+.tabs{display:flex;gap:8px;margin:14px 0}.tabs .btn{flex:1}
+.vq{display:none}body.quiz .vq{display:block}body.quiz .vt{display:none}
+.cell:focus-visible,.btn:focus-visible,input:focus-visible,.opt:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+.cell.on{border-color:var(--sel);box-shadow:0 0 0 3px var(--sel);transform:scale(1.04)}
+.cell.dim{opacity:.35}
+.key{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:.85rem;color:var(--mut);align-items:center}
+.key i{display:inline-block;padding:0 8px;border-radius:6px;background:hsl(var(--h) var(--cs) var(--cl));color:var(--ink);font-style:normal;border:1px solid var(--bd)}
+#card[hidden]{display:none}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:14px}
+.big{font-size:2rem;font-weight:700}.big span{direction:ltr;display:inline-block;color:var(--acc)}
+.cols{display:grid;grid-template-columns:1fr 270px;gap:28px;align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+dl{display:grid;grid-template-columns:auto 1fr;margin:0 0 14px}dt,dd{padding:.5rem 0;border-bottom:1px solid var(--bd);margin:0}dt{color:var(--mut);padding-inline-end:18px}dd{font-weight:600}
+.lat{direction:ltr;unicode-bidi:isolate}
+svg{width:100%;max-width:260px;height:auto;display:block;margin:auto}
+.note{color:var(--mut);font-size:.9rem}
+.q{border-top:1px dashed var(--bd);padding:16px 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:6px}
+.opt{min-height:44px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--ink);padding:.3rem .6rem}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.fb{margin-top:6px;font-weight:600}
+a{color:var(--acc)}footer li{margin:.3rem 0}
+</style>
 </head>
 <body>
-<header class="hero">
-  <div class="eyebrow">مشروع علوم فيزيائية · السنة الأولى ثانوي</div>
-  <h1>مستكشف الجدول الدوري المبسّط</h1>
-  <p>استكشف العناصر الـ18 المدروسة، وتعرّف على مواقعها وتوزيعاتها الإلكترونية وبعض المعلومات الموثقة عنها.</p>
-</header>
 <main>
-  <section class="intro panel">
-    <div><strong>طريقة الاستخدام</strong><p>اضغط على أي عنصر لعرض معلوماته ونموذج مبسط لذرته.</p></div>
-    <div class="count"><b>18</b><span>عنصرًا مدروسًا</span></div>
-  </section>
+<header>
+<h1>مستكشف الجدول الدوري المبسّط</h1>
+<p class="sub">استكشف العناصر الـ18 المدروسة، وتعرّف على مواقعها وتوزيعاتها الإلكترونية وبعض المعلومات الموثقة عنها.</p>
+<p class="hint">اضغط على أي عنصر لعرض معلوماته ونموذج مبسط لذرته.</p>
+<nav class="tabs" aria-label="التنقل"><button class="btn" id="tTable" type="button">الجدول الدوري</button><button class="btn alt" id="tQuiz" type="button">اختبر فهمك</button></nav>
+</header>
 
-  <section class="panel">
-    <div class="section-head">
-      <div><h2>الجدول الدوري</h2><p class="muted">ثلاث دورات · ثمانية أعمدة · العناصر من H إلى Ar</p></div>
-      <button id="clearBtn" class="ghost" type="button">مسح التحديد</button>
-    </div>
-    <label class="search-wrap" for="searchInput"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث بالاسم العربي أو الرمز الكيميائي…" autocomplete="off"><button id="resetSearch" type="button" aria-label="مسح البحث">×</button></label>
-    <div class="table-scroll" tabindex="0" aria-label="جدول دوري قابل للتمرير أفقيًا">
-      <div class="periodic" id="periodic"></div>
-    </div>
-    <div class="legend"><span><i class="dot c1"></i> العمود I</span><span><i class="dot c2"></i> العمود II</span><span><i class="dot c3"></i> الأعمدة III–VIII</span></div>
-  </section>
+<section class="vt" aria-label="البحث">
+<div class="bar" role="search">
+<input type="search" id="q" placeholder="ابحث بالاسم العربي أو الرمز، مثل: أكسجين أو O" aria-label="بحث عن عنصر" autocomplete="off">
+<button class="btn alt" id="clr" type="button">مسح البحث وإلغاء التحديد</button>
+</div>
+<p class="note" id="msg" role="status" aria-live="polite"></p>
+</section>
 
-  <section id="details" class="panel details" aria-live="polite">
-    <div class="empty-state"><div class="empty-icon">⚛</div><h2>اختر عنصرًا من الجدول</h2><p>ستظهر هنا بياناته وتوزيعه الإلكتروني ورسم مبسط لذرته.</p></div>
-  </section>
+<section class="vt" aria-label="الجدول الدوري المبسط">
+<div class="scroll"><div id="grid" role="group" aria-label="الجدول الدوري المبسط: ثلاثة أسطر وثمانية أعمدة"></div></div>
+<div class="key" id="key"><span>لون الخلية يدل على رقم العمود (الأرقام اللاتينية أسفل الجدول)، والأسماء والرموز تبقى واضحة دون الاعتماد على اللون:</span></div>
+</section>
 
-  <section class="panel">
-    <h2>كيف نقرأ بيانات العنصر؟</h2>
-    <div class="guide-grid">
-      <article><span class="guide-number">01</span><h3>العدد الذري</h3><p>هو عدد البروتونات في نواة الذرة. وفي الذرة المتعادلة يساوي أيضًا عدد الإلكترونات.</p></article>
-      <article><span class="guide-number">02</span><h3>الدورة</h3><p>هي السطر الأفقي الذي يقع فيه العنصر في الجدول.</p></article>
-      <article><span class="guide-number">03</span><h3>التوزيع الإلكتروني</h3><p>يبين كيفية توزع الإلكترونات على الطبقات K ثم L ثم M وفق النموذج المدرسي المبسط.</p></article>
-      <article><span class="guide-number">04</span><h3>إلكترونات الطبقة الخارجية</h3><p>هي الإلكترونات الموجودة في الطبقة الأخيرة المشغولة في الذرة.</p></article>
-    </div>
-  </section>
+<section id="card" class="vt" hidden aria-live="polite"></section>
 
-  <section class="panel quiz">
-    <div class="section-head"><div><h2>اختبر فهمك</h2><p class="muted">ثمانية أسئلة من محتوى هذا المستكشف</p></div><span class="quiz-mark">تحدّي قصير</span></div>
-    <div id="quizArea"></div>
-  </section>
+<section class="vt">
+<h2>كيف نقرأ العدد الذري والتوزيع الإلكتروني؟</h2>
+<ul>
+<li><b>العدد الذري (Z):</b> هو عدد البروتونات في نواة الذرة، وفي الذرة المتعادلة يساوي عدد إلكتروناتها.</li>
+<li><b>التوزيع على الطبقات:</b> تتوزع الإلكترونات على الطبقات K ثم L ثم M. مثال الصوديوم: K² L⁸ M¹ أي 2، 8، 1.</li>
+<li><b>الطبقة الخارجية:</b> هي آخر طبقة فيها إلكترونات، وعدد إلكتروناتها غير العدد الذري. للعناصر من السطرين الثاني والثالث يساوي رقم العمود هذا العدد، أما الهيليوم ففيه إلكترونان رغم أنه في العمود VIII.</li>
+<li><b>رقم السطر:</b> يساوي عدد الطبقات التي فيها إلكترونات.</li>
+</ul>
+</section>
 
-  <section class="references panel">
-    <h2>المراجع</h2>
-    <ul>
-      <li><a href="https://education.gov.dz/wp-content/uploads/2015/04/فيزياء-جذع-مشترك-علوم-وتكنولوجيا.pdf" target="_blank" rel="noopener">المنهاج الرسمي للعلوم الفيزيائية – السنة الأولى ثانوي، الجزائر</a> <small>(مرجع حدود المحتوى الدراسي)</small></li>
-      <li><a href="https://www.nist.gov/pml/periodic-table-elements" target="_blank" rel="noopener">NIST – Periodic Table of the Elements</a> <small>(بيانات العناصر)</small></li>
-      <li><a href="https://periodic-table.rsc.org/" target="_blank" rel="noopener">Royal Society of Chemistry – Periodic Table</a> <small>(النبذات والمعلومات التاريخية)</small></li>
-    </ul>
-    <p class="fineprint">الرسم الذري تخطيطي تعليمي للطبقات، وليس تمثيلًا حقيقيًا لحجم الذرة أو شكلها.</p>
-  </section>
+<section id="quiz" class="vq"><h2>اختبر فهمك</h2><div id="qs"></div><p class="fb" id="score"></p><div class="bar"><button class="btn alt" id="rq" type="button">أسئلة جديدة</button><button class="btn" id="bk" type="button">العودة إلى الجدول</button></div></section>
+
+<footer>
+<section><h2>المراجع</h2>
+<ul>
+<li><a href="https://education.gov.dz/wp-content/uploads/2015/04/فيزياء-جذع-مشترك-علوم-وتكنولوجيا.pdf" target="_blank" rel="noopener">المنهاج الرسمي للعلوم الفيزيائية، السنة الأولى ثانوي، الجزائر</a></li>
+<li><a href="https://www.nist.gov/pml/periodic-table-elements" target="_blank" rel="noopener">NIST: الجدول الدوري والخصائص الذرية</a></li>
+<li><a href="https://periodic-table.rsc.org/" target="_blank" rel="noopener">الجمعية الملكية للكيمياء RSC: الجدول التفاعلي</a></li>
+</ul></section>
+</footer>
 </main>
-<footer>مستكشف تعليمي مبسّط · العناصر الـ18 الأولى فقط</footer>
-<script src="app.js"></script>
+<script>
+// مصدر البيانات الوحيد: [Z, رمز, اسم, سطر, عمود, توزيع الطبقات, اسم صفحة RSC, نبذة, معلومة الاكتشاف]
+const NA="لم نضف معلومة تاريخية لهذا العنصر لعدم توفر مرجع موثوق ضمن البيانات المستخدمة";
+const E=[
+[1,"H","الهيدروجين",1,1,[1],"hydrogen","أخف العناصر، وغاز عديم اللون والرائحة، ويدخل في تركيب الماء.","عزله هنري كافنديش عام 1766 ودرس خواصه."],
+[2,"He","الهيليوم",1,8,[2],"helium","غاز خفيف خامل لا يشتعل، يُستعمل في نفخ البالونات.","رُصد في طيف الشمس عام 1868، وعزله ويليام رامزي على الأرض عام 1895."],
+[3,"Li","الليثيوم",2,1,[2,1],"lithium","فلز خفيف جدًا ولين، يُستعمل في البطاريات القابلة للشحن.","اكتشفه يوهان أرفدسون عام 1817."],
+[4,"Be","البيريليوم",2,2,[2,2],"beryllium","فلز خفيف وصلب، يُستعمل في بعض السبائك والأجهزة الدقيقة.","اكتشفه لوي نيكولا فوكلان عام 1798."],
+[5,"B","البورون",2,3,[2,3],"boron","شبه فلز يدخل في صناعة الزجاج المقاوم للحرارة ومنظفات منزلية.","عُزل عام 1808 على يد غاي-لوساك وتينار وهمفري ديفي."],
+[6,"C","الكربون",2,4,[2,4],"carbon","أساس المواد العضوية، ويوجد في الفحم والغرافيت والألماس.","معروف منذ العصور القديمة."],
+[7,"N","النيتروجين",2,5,[2,5],"nitrogen","يشكل نحو أربعة أخماس الهواء، وهو ضروري لصنع الأسمدة.","اكتشفه دانيال رذرفورد عام 1772."],
+[8,"O","الأكسجين",2,6,[2,6],"oxygen","غاز نتنفسه وتحتاجه عملية الاحتراق.","عُزل في سبعينيات القرن الثامن عشر على يد شيله وبريستلي كل على حدة."],
+[9,"F","الفلور",2,7,[2,7],"fluorine","غاز شديد النشاط، وتحتوي بعض معاجين الأسنان على مركباته.","عزله هنري مواسان عام 1886."],
+[10,"Ne","النيون",2,8,[2,8],"neon","غاز خامل يُضيء باللون الأحمر البرتقالي في الأنابيب الإعلانية.","اكتشفه رامزي وترافرس عام 1898."],
+[11,"Na","الصوديوم",3,1,[2,8,1],"sodium","فلز لين شديد النشاط، ويدخل في تركيب ملح الطعام.","عزله همفري ديفي عام 1807."],
+[12,"Mg","المغنيسيوم",3,2,[2,8,2],"magnesium","فلز خفيف يحترق بلهب أبيض ساطع، ويدخل في سبائك خفيفة.","عزله همفري ديفي عام 1808."],
+[13,"Al","الألومنيوم",3,3,[2,8,3],"aluminium","فلز خفيف ولا يصدأ بسهولة، يُستعمل في الأواني والعلب.","حصل فريدريش فولر على عينات منه عام 1827."],
+[14,"Si","السيليكون",3,4,[2,8,4],"silicon","شبه فلز موجود في الرمل، ويُستعمل في الرقائق الإلكترونية.","عزله يونس ياكوب برزيليوس عام 1823."],
+[15,"P","الفوسفور",3,5,[2,8,5],"phosphorus","عنصر ضروري للكائنات الحية، ويدخل في الأسمدة وعيدان الثقاب.","اكتشفه هينيغ براند عام 1669."],
+[16,"S","الكبريت",3,6,[2,8,6],"sulfur","مادة صلبة صفراء تُستعمل في صناعة حمض الكبريتيك.","معروف منذ العصور القديمة."],
+[17,"Cl","الكلور",3,7,[2,8,7],"chlorine","غاز أصفر مخضر سام، يُستعمل في تعقيم مياه الشرب.","اكتشفه كارل فيلهلم شيله عام 1774."],
+[18,"Ar","الأرجون",3,8,[2,8,8],"argon","غاز خامل يُستعمل في مصابيح الإضاءة.","اكتشفه رايلي ورامزي عام 1894."]
+];
+const SH=["K","L","M"],SUP="⁰¹²³⁴⁵⁶⁷⁸",ROM=["I","II","III","IV","V","VI","VII","VIII"],AR_P=["","الأول","الثاني","الثالث"],AR_C=["","الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن"];
+const sup=n=>String(n).split("").map(d=>SUP[+d]).join("");
+const conf=e=>e[5].map((n,i)=>SH[i]+sup(n)).join(" ");
+const nm=t=>t.toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").trim();
+const $=id=>document.getElementById(id);
+const hue=c=>(c-1)*40+195;
+let sel=null;
+
+const grid=$("grid");
+function build(){
+  for(let p=1;p<=3;p++){
+    grid.insertAdjacentHTML("beforeend",`<div class="lab" title="السطر ${AR_P[p]}">${p}</div>`);
+    for(let c=1;c<=8;c++){
+      const e=E.find(x=>x[3]===p&&x[4]===c);
+      if(!e){grid.insertAdjacentHTML("beforeend","<div></div>");continue}
+      const b=document.createElement("button");
+      b.className="cell";b.type="button";b.dataset.z=e[0];b.style.setProperty("--h",hue(c));
+      b.title=`${e[2]} (${e[1]})`;
+      b.setAttribute("aria-label",`${e[2]}، العدد الذري ${e[0]}، السطر ${AR_P[p]}، العمود ${AR_C[c]}`);
+      b.innerHTML=`<span class="z">${e[0]}</span><span class="s">${e[1]}</span><span class="n">${e[2]}</span>`;
+      b.onclick=()=>pick(e[0],true);
+      grid.appendChild(b);
+    }
+  }
+  grid.insertAdjacentHTML("beforeend",`<div></div>`+ROM.map((r,i)=>`<div class="lab" title="العمود ${AR_C[i+1]}">${r}</div>`).join(""));
+  $("key").insertAdjacentHTML("beforeend",ROM.map((r,i)=>`<i style="--h:${hue(i+1)}">${r}</i>`).join(""));
+}
+
+function atom(e){
+  const Z=e[0],cx=110,R=[34,62,90],S=[];
+  e[5].forEach((n,i)=>{
+    const r=R[i];
+    S.push(`<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5"/>`);
+    const la=i===0?0:-Math.PI*0.375,lx=cx+r*Math.cos(la),ly=cx+r*Math.sin(la);
+    S.push(`<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="8" style="fill:var(--card)"/><text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" font-size="11" fill="currentColor" font-weight="700">${SH[i]}</text>`);
+    for(let k=0;k<n;k++){const a=2*Math.PI*k/n-Math.PI/2;
+      S.push(`<circle cx="${(cx+r*Math.cos(a)).toFixed(1)}" cy="${(cx+r*Math.sin(a)).toFixed(1)}" r="5.5" fill="#0b6fa4" stroke="#fff" stroke-width="1"/>`);}
+  });
+  S.push(`<circle cx="${cx}" cy="${cx}" r="21" fill="#d9480f"/><text x="${cx}" y="${cx-1}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${Z}</text><text x="${cx}" y="${cx+11}" text-anchor="middle" font-size="8" fill="#fff">${Z===1?"بروتون":"بروتونًا"}</text>`);
+  const tot=e[5].reduce((a,b)=>a+b,0);
+  return `<svg viewBox="0 0 220 220" role="img" aria-label="رسم تخطيطي لذرة ${e[2]}: نواة فيها ${Z} من البروتونات و${tot} من الإلكترونات موزعة ${e[5].join("، ")}">${S.join("")}</svg><p class="note" style="text-align:center">رسم تخطيطي تعليمي وليس صورة حقيقية للذرة. الإلكترونات: ${tot}</p>`;
+}
+
+function pick(z,focus){
+  sel=E.find(e=>e[0]===z);
+  document.querySelectorAll(".cell").forEach(c=>c.classList.toggle("on",+c.dataset.z===z));
+  const e=sel,out=e[5][e[5].length-1];
+  const info=e[8]?e[8]:NA+".";
+  const c=$("card");c.hidden=false;
+  c.innerHTML=`<div class="top"><div><div class="big">${e[2]} <span>${e[1]}</span></div></div><button class="btn alt" id="x" type="button" aria-label="إغلاق البطاقة">إغلاق ✕</button></div>
+  <div class="cols"><div><dl>
+  <dt>العدد الذري (Z)</dt><dd>${e[0]}</dd>
+  <dt>السطر</dt><dd>${AR_P[e[3]]}</dd><dt>العمود</dt><dd>${AR_C[e[4]]} (${ROM[e[4]-1]})</dd>
+  <dt>التوزيع الإلكتروني</dt><dd class="lat">${conf(e)}</dd><dt>قراءة مختصرة</dt><dd>${e[5].join("، ")}</dd>
+  <dt>إلكترونات الطبقة الخارجية</dt><dd>${out}</dd></dl>
+  <p>${e[7]}</p><p><b>الاكتشاف:</b> ${info}</p>
+  <a href="https://periodic-table.rsc.org/element/${e[0]}/${e[6]}" target="_blank" rel="noopener">المصدر</a></div>
+  <div>${atom(e)}</div></div>`;
+  $("x").onclick=()=>{close()};
+  if(focus)c.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function close(){sel=null;$("card").hidden=true;document.querySelectorAll(".cell").forEach(c=>c.classList.remove("on"))}
+
+$("q").addEventListener("input",()=>{
+  const t=nm($("q").value),cells=document.querySelectorAll(".cell");
+  if(!t){cells.forEach(c=>c.classList.remove("dim"));$("msg").textContent="";return}
+  const hit=E.filter(e=>e[1].toLowerCase()===t||nm(e[2]).includes(t));
+  cells.forEach(c=>c.classList.toggle("dim",!hit.some(e=>e[0]===+c.dataset.z)));
+  if(hit.length===1){pick(hit[0][0],false);$("msg").textContent=`تم تحديد ${hit[0][2]}.`}
+  else if(hit.length>1){$("msg").textContent=`${hit.length} عناصر مطابقة، اضغط على أحدها.`}
+  else $("msg").textContent="لا يوجد عنصر مطابق بين العناصر الـ18.";
+});
+$("clr").onclick=()=>{$("q").value="";$("msg").textContent="";document.querySelectorAll(".cell").forEach(c=>c.classList.remove("dim"));close()};
+
+// أسئلة عشوائية تُولَّد من بيانات العناصر في كل مرة
+const rnd=n=>Math.floor(Math.random()*n),shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const outN=e=>e[5][e[5].length-1],pos=e=>`السطر ${e[3]}، العمود ${ROM[e[4]-1]}`,sp=s=>`<span class="lat">${s}</span>`;
+const near=e=>E.filter(x=>x!==e).sort((a,b)=>Math.abs(a[0]-e[0])-Math.abs(b[0]-e[0])),nz=e=>near(e).map(x=>x[0]);
+const SHN=["","طبقة واحدة","طبقتان","ثلاث طبقات"];
+function mk(q,r,w,ex){r=String(r);const ws=[...new Set(w.map(String))].filter(x=>x!==r).slice(0,3);const o=shuf([r,...ws]);return [q,o,o.indexOf(r),ex]}
+const G=[
+e=>mk(`ما العدد الذري لعنصر ${sp(e[1])}؟`,e[0],nz(e),`${e[2]} عدده الذري ${e[0]}، أي ${e[0]} بروتونًا و${e[0]} إلكترونًا.`),
+e=>mk(`ما توزيع إلكترونات ذرة ${e[2]} على الطبقات؟`,conf(e),near(e).map(conf),`ذرة ${e[2]} فيها ${e[0]} إلكترونًا موزعة: ${e[5].join(" + ")}.`),
+e=>mk(`في أي سطر يوجد ${e[2]}؟`,AR_P[e[3]],["الأول","الثاني","الثالث","الرابع"],`ذرة ${e[2]} فيها ${SHN[e[5].length]} مشغولة، فهو في السطر ${AR_P[e[3]]}.`),
+e=>mk(`أي عنصر يقع في السطر ${AR_P[e[3]]} والعمود ${AR_C[e[4]]}؟`,e[2],shuf(E.filter(x=>x!==e&&x[3]===e[3])).concat(shuf(E.filter(x=>x[3]!==e[3]))).map(x=>x[2]),`${e[2]} ${sp(e[1])} هو العنصر في ${pos(e)}.`),
+e=>mk(`كم إلكترونًا في الطبقة الخارجية لذرة ${e[2]}؟`,outN(e),[e[0],...shuf([1,2,3,4,5,6,7,8])],`توزيع ${e[2]} ${sp(conf(e))} فالطبقة الخارجية فيها ${outN(e)}.`+(e[0]!==outN(e)?` أما ${e[0]} فهو عدده الذري.`:"")),
+e=>mk(`اختر موقع ${e[2]} في الجدول.`,pos(e),shuf(E.filter(x=>pos(x)!==pos(e))).map(pos),`${e[2]} ${sp(e[1])} موقعه ${pos(e)}.`),
+e=>mk(`كم إلكترونًا في ذرة ${e[2]} المتعادلة كلها؟`,e[0],[outN(e),...nz(e)],`عدد الإلكترونات يساوي العدد الذري ${e[0]}.`+(outN(e)!==e[0]?` أما ${outN(e)} فهو عدد إلكترونات طبقته الخارجية.`:"")),
+e=>mk(`ما رمز عنصر ${e[2]}؟`,e[1],shuf(E.filter(x=>x!==e)).map(x=>x[1]),`رمز ${e[2]} هو ${sp(e[1])}.`),
+e=>mk(`أي عنصر رمزه ${sp(e[1])}؟`,e[2],shuf(E.filter(x=>x!==e)).map(x=>x[2]),`الرمز ${sp(e[1])} يدل على ${e[2]}.`),
+e=>mk(`أي عنصر توزيعه الإلكتروني ${sp(conf(e))}؟`,e[2],near(e).map(x=>x[2]),`التوزيع ${sp(conf(e))} مجموعه ${e[0]} إلكترونًا، فهو ${e[2]}.`),
+e=>mk(`كم طبقة إلكترونية مشغولة في ذرة ${e[2]}؟`,e[5].length,[1,2,3,4],`توزيعه ${sp(conf(e))} فله ${SHN[e[5].length]}.`)
+];
+function newQ(){const el=shuf(E);return shuf(G).slice(0,7).map((g,i)=>g(el[i]))}
+let Q=[],done=0,right=0;
+function quiz(){
+  done=0;right=0;$("score").textContent="";Q=newQ();
+  $("qs").innerHTML=Q.map((q,i)=>`<div class="q" data-i="${i}"><b>${i+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button type="button" class="opt" data-j="${j}">${o}</button>`).join("")}</div><div class="fb" role="status"></div></div>`).join("");
+  document.querySelectorAll(".q").forEach(d=>{const i=+d.dataset.i;
+    d.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const j=+b.dataset.j,ok=j===Q[i][2];
+      d.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+      b.classList.add(ok?"ok":"bad");
+      if(!ok)d.querySelectorAll(".opt")[Q[i][2]].classList.add("ok");
+      d.querySelector(".fb").innerHTML=(ok?"✔ إجابة صحيحة. ":"✘ إجابة خاطئة. ")+Q[i][3];
+      d.querySelector(".fb").style.color=ok?"var(--ok)":"var(--bad)";
+      done++;if(ok)right++;
+      if(done===Q.length)$("score").textContent=`نتيجتك: ${right} من ${Q.length}`;
+    });});
+}
+$("rq").onclick=quiz;
+function view(q){document.body.classList.toggle("quiz",q);$("tTable").classList.toggle("alt",q);$("tQuiz").classList.toggle("alt",!q);if(q)quiz();window.scrollTo({top:0})}
+$("tTable").onclick=$("bk").onclick=()=>view(false);$("tQuiz").onclick=()=>view(true);
+build();quiz();
+</script>
 </body>
 </html>
