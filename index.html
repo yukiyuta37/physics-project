@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>مستكشف الجدول الدوري المبسّط</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="eyebrow">مشروع علوم فيزيائية · السنة الأولى ثانوي</div>
+  <h1>مستكشف الجدول الدوري المبسّط</h1>
+  <p>استكشف العناصر الـ18 المدروسة، وتعرّف على مواقعها وتوزيعاتها الإلكترونية وبعض المعلومات الموثقة عنها.</p>
+</header>
+<main>
+  <section class="intro panel">
+    <div><strong>طريقة الاستخدام</strong><p>اضغط على أي عنصر لعرض معلوماته ونموذج مبسط لذرته.</p></div>
+    <div class="count"><b>18</b><span>عنصرًا مدروسًا</span></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head">
+      <div><h2>الجدول الدوري</h2><p class="muted">ثلاث دورات · ثمانية أعمدة · العناصر من H إلى Ar</p></div>
+      <button id="clearBtn" class="ghost" type="button">مسح التحديد</button>
+    </div>
+    <label class="search-wrap" for="searchInput"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث بالاسم العربي أو الرمز الكيميائي…" autocomplete="off"><button id="resetSearch" type="button" aria-label="مسح البحث">×</button></label>
+    <div class="table-scroll" tabindex="0" aria-label="جدول دوري قابل للتمرير أفقيًا">
+      <div class="periodic" id="periodic"></div>
+    </div>
+    <div class="legend"><span><i class="dot c1"></i> العمود I</span><span><i class="dot c2"></i> العمود II</span><span><i class="dot c3"></i> الأعمدة III–VIII</span></div>
+  </section>
+
+  <section id="details" class="panel details" aria-live="polite">
+    <div class="empty-state"><div class="empty-icon">⚛</div><h2>اختر عنصرًا من الجدول</h2><p>ستظهر هنا بياناته وتوزيعه الإلكتروني ورسم مبسط لذرته.</p></div>
+  </section>
+
+  <section class="panel">
+    <h2>كيف نقرأ بيانات العنصر؟</h2>
+    <div class="guide-grid">
+      <article><span class="guide-number">01</span><h3>العدد الذري</h3><p>هو عدد البروتونات في نواة الذرة. وفي الذرة المتعادلة يساوي أيضًا عدد الإلكترونات.</p></article>
+      <article><span class="guide-number">02</span><h3>الدورة</h3><p>هي السطر الأفقي الذي يقع فيه العنصر في الجدول.</p></article>
+      <article><span class="guide-number">03</span><h3>التوزيع الإلكتروني</h3><p>يبين كيفية توزع الإلكترونات على الطبقات K ثم L ثم M وفق النموذج المدرسي المبسط.</p></article>
+      <article><span class="guide-number">04</span><h3>إلكترونات الطبقة الخارجية</h3><p>هي الإلكترونات الموجودة في الطبقة الأخيرة المشغولة في الذرة.</p></article>
+    </div>
+  </section>
+
+  <section class="panel quiz">
+    <div class="section-head"><div><h2>اختبر فهمك</h2><p class="muted">ثمانية أسئلة من محتوى هذا المستكشف</p></div><span class="quiz-mark">تحدّي قصير</span></div>
+    <div id="quizArea"></div>
+  </section>
+
+  <section class="references panel">
+    <h2>المراجع</h2>
+    <ul>
+      <li><a href="https://education.gov.dz/wp-content/uploads/2015/04/فيزياء-جذع-مشترك-علوم-وتكنولوجيا.pdf" target="_blank" rel="noopener">المنهاج الرسمي للعلوم الفيزيائية – السنة الأولى ثانوي، الجزائر</a> <small>(مرجع حدود المحتوى الدراسي)</small></li>
+      <li><a href="https://www.nist.gov/pml/periodic-table-elements" target="_blank" rel="noopener">NIST – Periodic Table of the Elements</a> <small>(بيانات العناصر)</small></li>
+      <li><a href="https://periodic-table.rsc.org/" target="_blank" rel="noopener">Royal Society of Chemistry – Periodic Table</a> <small>(النبذات والمعلومات التاريخية)</small></li>
+    </ul>
+    <p class="fineprint">الرسم الذري تخطيطي تعليمي للطبقات، وليس تمثيلًا حقيقيًا لحجم الذرة أو شكلها.</p>
+  </section>
+</main>
+<footer>مستكشف تعليمي مبسّط · العناصر الـ18 الأولى فقط</footer>
+<script src="app.js"></script>
+</body>
+</html>
